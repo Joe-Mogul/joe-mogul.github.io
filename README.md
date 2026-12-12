@@ -1,4 +1,4 @@
-# Smirnov Labs — professional portfolio
+# Smirnov AI Works — professional portfolio
 
 Static English-language portfolio for Konstantin Smirnov: AI automation, product prototyping and generative media.
 
