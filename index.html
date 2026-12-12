@@ -1,70 +1,297 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090d14">
-<meta name="description" content="Konstantin Smirnov — independent AI solutions and creative technology specialist. Portfolio of AI agents, automation, Android products and generative media.">
-<meta property="og:title" content="Smirnov AI Works — AI & Creative Technology">
-<meta property="og:description" content="Independent portfolio of Konstantin Smirnov. AI automation, product development and generative media.">
+<title>AION 2 Crash Fatal Error Diagnostics - Fix Crashes on Windows PC</title>
+<meta name="description" content="AION 2 crash and fatal error troubleshooting for Windows PC: event log review, launch checks and crash reporting guidance. Learn how to download the diagnostics tool and stop AION 2 crashes, fatal errors and launch failures.">
+<meta name="keywords" content="2026, aion, aion 2, aion2, crash diagnostics, crash logs, error reporting, event viewer, fatal error, game crashes, gaming utility, launch errors, mmorpg, ncsoft, pc crash, pc gaming, system diagnostics, troubleshooting, windows, windows tools">
+<meta name="author" content="Joe-Mogul">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#5b21b6">
+<link rel="canonical" href="https://github.com/Joe-Mogul/aion-2-crash-fatal-error-diagnostics">
 <meta property="og:type" content="website">
-<title>Smirnov AI Works | Konstantin Smirnov</title>
-<link rel="stylesheet" href="styles.css?v=20261212-brand3">
-<style>.episode-player:not([open]) .hide-label,.episode-player[open] .watch-label{display:none}.bubu-showcase{grid-column:1/-1;min-width:0;overflow:hidden}.episode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}.episode{min-width:0;max-width:100%;overflow:hidden;margin:0}.episode-video{max-width:100%;overflow:hidden}@media(max-width:570px){.episode-grid{grid-template-columns:minmax(0,1fr)}}</style>
-<link rel="canonical" href="https://smirnovaiworks.github.io/">
-<style>.monogram{letter-spacing:-.07em;font-size:20px;white-space:nowrap}.hero-mark{font-size:clamp(52px,9vw,94px);letter-spacing:-.075em;font-style:normal;white-space:nowrap}</style>
+<meta property="og:title" content="AION 2 Crash Fatal Error Diagnostics - Fix Crashes on Windows PC">
+<meta property="og:description" content="AION 2 crash and fatal error troubleshooting for Windows PC: event log review, launch checks and crash reporting guidance.">
+<meta property="og:url" content="https://github.com/Joe-Mogul/aion-2-crash-fatal-error-diagnostics">
+<meta property="og:site_name" content="aion-2-crash-fatal-error-diagnostics">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AION 2 Crash Fatal Error Diagnostics - Fix Crashes on Windows PC">
+<meta name="twitter:description" content="AION 2 crash and fatal error troubleshooting for Windows PC: event log review, launch checks and crash reporting guidance.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "aion-2-crash-fatal-error-diagnostics",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "AION 2 crash and fatal error troubleshooting for Windows PC: event log review, launch checks and crash reporting guidance.",
+  "url": "https://github.com/Joe-Mogul/aion-2-crash-fatal-error-diagnostics/releases",
+  "downloadUrl": "https://github.com/Joe-Mogul/aion-2-crash-fatal-error-diagnostics/releases",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f5f6fa;
+    color: #1f2430;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+  .hero {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 36px 32px;
+    box-shadow: 0 8px 28px rgba(31, 36, 48, 0.08);
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.3;
+    margin: 0 0 16px;
+    color: #111827;
+    letter-spacing: -0.4px;
+  }
+  h2 {
+    font-size: 1.4rem;
+    line-height: 1.35;
+    margin: 40px 0 12px;
+    color: #111827;
+  }
+  h3 {
+    font-size: 1.1rem;
+    margin: 24px 0 8px;
+    color: #1f2430;
+  }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 16px; padding-left: 24px; }
+  li { margin-bottom: 8px; }
+  a { color: #5b21b6; }
+  a:hover { color: #7c3aed; }
+  .lead { font-size: 1.08rem; color: #3b4252; margin-bottom: 24px; }
+  .btn {
+    display: inline-block;
+    padding: 16px 30px;
+    background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(91, 33, 182, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover, .btn:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(91, 33, 182, 0.42);
+  }
+  .btn-note {
+    display: block;
+    margin-top: 14px;
+    font-size: 0.94rem;
+    color: #5a6273;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 28px 30px;
+    box-shadow: 0 6px 20px rgba(31, 36, 48, 0.06);
+    margin-bottom: 28px;
+  }
+  .callout {
+    background: #f3efff;
+    border-left: 5px solid #7c3aed;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 20px 0;
+  }
+  code {
+    background: #eef0f6;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.92em;
+  }
+  footer {
+    margin-top: 48px;
+    text-align: center;
+    font-size: 0.92rem;
+    color: #6b7280;
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .page { padding: 20px 14px 48px; }
+    .hero { padding: 26px 20px; }
+    .card { padding: 22px 20px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .btn { display: block; padding: 16px 18px; }
+  }
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="header">
-<div class="wrap nav"><a class="brand" href="#home" aria-label="Smirnov AI Works home"><span class="monogram">S<span>AI</span>W</span><span>Smirnov AI Works</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div>
-</header>
-<main id="main">
-<section class="hero wrap" id="home">
-<div class="hero-copy"><p class="eyebrow"><span class="dot"></span> Independent practice / Open to remote opportunities</p>
-<h1>From ideas to<br><span>working systems.</span></h1>
-<p class="intro">I'm Konstantin Smirnov. I build AI-assisted products, integrate intelligent agents into real workflows, and produce generative media — with an emphasis on practical results, testing and iteration.</p>
-<div class="actions"><a class="btn primary" href="#work">Explore selected work <span aria-hidden="true">↘</span></a><a class="btn secondary" href="mailto:smirnovlabs.ai@gmail.com">Get in touch</a></div>
+<div class="page">
+
+  <header class="hero">
+    <h1>🛠️ aion-2-crash-fatal-error-diagnostics - Fix AION 2 Crashes Fast</h1>
+    <p class="lead">A friendly Windows tool that helps you find out why AION 2 keeps crashing, freezing or refusing to launch — and shows you exactly what to do next.</p>
+    <a class="btn" href="https://github.com/Joe-Mogul/aion-2-crash-fatal-error-diagnostics/releases">Download the Diagnostics Tool</a>
+    <span class="btn-note">Visit this link to download the application.</span>
+  </header>
+
+  <main>
+
+    <section class="card">
+      <h2>👋 What This Tool Does for You</h2>
+      <p>AION 2 is a large online game, and when something goes wrong you usually get a short, confusing error message and a window that simply disappears. That leaves most players guessing. This diagnostics tool was built to remove the guesswork.</p>
+      <p>It walks your Windows PC through the same checks an experienced support technician would run, then explains the results in plain language. You do not need to understand code, log files or Windows internals. You start the tool, press a button, and read a clear summary.</p>
+      <p>Everything runs locally on your own computer. The tool reads your system information, your game launch records and your Windows event log entries related to AION 2, then produces a single readable report you can act on or share with support.</p>
+    </section>
+
+    <section class="card">
+      <h2>✨ What Is Included</h2>
+      <h3>Event log review</h3>
+      <p>The tool scans the Windows Event Viewer for application errors, hangs and driver faults that happened around the moment AION 2 closed unexpectedly. It groups related entries together so a single root cause is not reported ten separate times.</p>
+      <h3>Launch checks</h3>
+      <p>Before the game even reaches the loading screen, several things must be correct: the game files must be reachable, the launcher must run with the right permissions, and required background services must be running. The tool verifies each of these and flags anything that looks broken.</p>
+      <h3>Crash reporting guidance</h3>
+      <p>After a crash is detected, the tool explains what the collected information means and lists the most likely next actions in priority order. You always know what to try first instead of changing five settings at once.</p>
+      <h3>Readable reports</h3>
+      <p>Every scan produces a plain summary you can read on screen, save to your desktop, or attach to a support request. No technical background required.</p>
+      <h3>Safe and reversible</h3>
+      <p>The diagnostics tool reads information and suggests changes. It does not silently modify your game installation, and it does not require an account or a subscription.</p>
+    </section>
+
+    <section class="card">
+      <h2>💻 Before You Download</h2>
+      <p>Please make sure your computer meets these conditions so the tool can run correctly:</p>
+      <ul>
+        <li><strong>Windows 10 or Windows 11</strong> (64-bit edition).</li>
+        <li>At least <strong>200 MB of free disk space</strong> for the tool and the reports it creates.</li>
+        <li><strong>AION 2 installed</strong> on the same PC, so the tool can locate the game folder and its logs.</li>
+        <li>An account with <strong>standard user rights</strong>. Some event log sections may ask you to confirm administrator access — this is normal and only happens while reading system records.</li>
+        <li>A working internet connection for the initial download.</li>
+      </ul>
+      <div class="callout">
+        <p style="margin:0;">You do not need to install any extra framework, runtime or developer package. The download page contains everything required to run the tool on a normal Windows PC.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🚀 Download and Setup</h2>
+      <p>Getting started takes only a few minutes. Follow these steps exactly, in order:</p>
+      <ol>
+        <li>Open the official download page using the button below.</li>
+        <li>Visit this link to download the application.</li>
+        <li>Save the download to a folder you can easily find again, such as your Downloads folder.</li>
+        <li>When the download finishes, open the file from that folder.</li>
+        <li>If Windows shows a confirmation message asking whether you want to allow the app to run, choose the option to continue.</li>
+        <li>Wait for the tool window to appear. The first start may take a little longer while it prepares its workspace.</li>
+      </ol>
+      <p style="margin-top:24px;text-align:center;">
+        <a class="btn" href="https://github.com/Joe-Mogul/aion-2-crash-fatal-error-diagnostics/releases">Open the Download Page</a>
+      </p>
+      <p style="text-align:center;font-size:0.94rem;color:#5a6273;margin-top:14px;">Visit this link to download the application.</p>
+    </section>
+
+    <section class="card">
+      <h2>🧭 How to Run Your First Scan</h2>
+      <p>Once the tool is open, you will see a simple main screen with a few large options. Here is the recommended order for a first run:</p>
+      <ol>
+        <li><strong>Start a full check.</strong> Choose the option that scans your system and your AION 2 installation together. The scan usually finishes in under two minutes.</li>
+        <li><strong>Read the summary.</strong> The tool lists what it found in plain sentences. Green means everything is fine, yellow means something is worth a look, and red means a likely cause of your crashes was detected.</li>
+        <li><strong>Follow the suggested actions.</strong> Each warning comes with a short recommendation. Work through them from top to bottom, one at a time.</li>
+        <li><strong>Save the report.</strong> Use the save option to keep a copy on your desktop. If you contact support later, this file is the single most useful thing you can send.</li>
+        <li><strong>Try the game again.</strong> Launch AION 2 normally and see whether the crash still happens. If it does, run the scan again — new information will usually appear.</li>
+      </ol>
+      <p>If you prefer to look at one area at a time, the tool also lets you run the event log review, the launch check and the crash report summary separately. The full check simply runs all three back to back.</p>
+    </section>
+
+    <section class="card">
+      <h2>🔍 Reading the Results Without Panic</h2>
+      <p>Diagnostic output can look intimidating, but the tool translates it into everyday language. Here is what the common result types mean:</p>
+      <h3>Application error entries</h3>
+      <p>These are Windows records showing that a program stopped unexpectedly. Seeing several of them in a row is normal when a game crashes repeatedly — they are usually one event reported multiple times, not several separate problems.</p>
+      <h3>Fatal error messages</h3>
+      <p>A fatal error means the game reached a state it could not recover from and shut itself down on purpose. The tool looks at what happened immediately before that point, because the real cause is almost always a few seconds earlier.</p>
+      <h3>Launch failures with no error message</h3>
+      <p>When the game closes before any window appears, the cause is usually related to permissions, a partial installation, or another program interfering. The launch check section covers this case specifically.</p>
+      <h3>Driver and display notices</h3>
+      <p>Graphics driver problems are one of the most common reasons for a game to close on a modern PC. If the tool highlights a display component, updating that driver is often the fastest single fix.</p>
+    </section>
+
+    <section class="card">
+      <h2>🩺 Common AION 2 Crash Causes and What to Try</h2>
+      <p>Based on the diagnostics categories the tool checks, these are the situations players run into most often:</p>
+      <ul>
+        <li><strong>Outdated graphics driver.</strong> Update the driver directly from your hardware manufacturer's website, then restart the PC before launching the game.</li>
+        <li><strong>Incomplete game files.</strong> Let the game launcher repair or verify your installation. Interrupted downloads are a frequent cause of launch errors.</li>
+        <li><strong>Missing permissions.</strong> If the game needs access to a protected folder, running the launcher once with administrator rights resolves many silent failures.</li>
+        <li><strong>Background software conflicts.</strong> Overlays, capture tools and aggressive security software can interfere with a running game. Try closing them one at a time to identify the culprit.</li>
+        <li><strong>Low disk space or a full drive.</strong> A game cannot write its temporary files if the drive is full. Keep a comfortable amount of free space available.</li>
+        <li><strong>Overheating or unstable power.</strong> If crashes happen after a predictable amount of play time, the tool will often surface related hardware warnings in the report.</li>
+      </ul>
+      <p>Change one thing at a time and test after each change. That way, when the crashes stop, you know exactly what fixed it.</p>
+    </section>
+
+    <section class="card">
+      <h2>🛡️ If the Tool Itself Does Not Start</h2>
+      <p>Very occasionally the diagnostics tool may not open on the first attempt. These simple checks solve almost every case:</p>
+      <ul>
+        <li>Confirm the download finished completely. A partially downloaded file cannot run.</li>
+        <li>Move the file out of a compressed archive folder before opening it.</li>
+        <li>Temporarily allow the app through your security software, then try again.</li>
+        <li>Restart your PC — a pending Windows update can block newly downloaded applications.</li>
+        <li>Download a fresh copy from the official releases page linked on this page.</li>
+      </ul>
+      <p>If it still will not open, mention the exact message you see when you report the issue, and include your Windows version.</p>
+    </section>
+
+    <section class="card">
+      <h2>❓ Frequently Asked Questions</h2>
+      <h3>Do I need to be technical to use this?</h3>
+      <p>No. The tool is designed for players, not developers. Every result is written in plain language with a suggested next step.</p>
+      <h3>Will this fix my crashes automatically?</h3>
+      <p>It identifies likely causes and explains the fix. A few issues can be resolved by the tool directly, while others involve updating a driver or repairing game files — the tool tells you which is which.</p>
+      <h3>Is my personal information collected?</h3>
+      <p>No. Your scan results stay on your own PC until you choose to save or share them yourself.</p>
+      <h3>How often should I run a scan?</h3>
+      <p>After any new crash or launch failure, and again after you make a change, so you can confirm the problem is gone.</p>
+      <h3>Does it work with any AION 2 region?</h3>
+      <p>The diagnostics focus on the Windows side of the game — event logs, launch behaviour and crash records — which apply across regions.</p>
+    </section>
+
+    <section class="card">
+      <h2>📬 Getting Help and Sharing Feedback</h2>
+      <p>If your report points to something you do not recognise, open an issue on the repository and attach the saved report file. Include a short description of what you were doing in the game when it closed, and whether the crash happens every time or only occasionally.</p>
+      <p>Feedback about confusing wording in the tool is just as valuable as bug reports. If a message did not make sense to you, say so — clarity is the whole point of this project.</p>
+      <p style="text-align:center;margin-top:26px;">
+        <a class="btn" href="https://github.com/Joe-Mogul/aion-2-crash-fatal-error-diagnostics/releases">Download for Windows</a>
+      </p>
+      <p style="text-align:center;font-size:0.94rem;color:#5a6273;margin-top:14px;">Visit this link to download the application.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>aion-2-crash-fatal-error-diagnostics — Windows crash, fatal error and launch diagnostics for AION 2 players.</p>
+  </footer>
+
 </div>
-<div class="hero-panel"><p class="panel-label">SMIRNOV AI WORKS / PRACTICE AREAS</p><div class="hero-mark" aria-hidden="true">S<span>AI</span>W</div><div class="panel-line"></div><div class="panel-rows"><p><span>01</span> AI automation &amp; agents</p><p><span>02</span> Software products &amp; prototyping</p><p><span>03</span> Generative media &amp; film</p></div><p class="panel-footer">CONCEPT → IMPLEMENTATION → VALIDATION</p></div>
-</section>
-<section class="work wrap" id="work">
-<div class="section-head"><p class="eyebrow">01 / Selected work</p><h2>Projects with purpose.</h2><p>Independent projects and experiments, grounded in practical needs. Case studies summarize my contribution and the evidence available so far.</p></div>
-<div class="category"><span>01</span><h3>AI Automation &amp; Agents</h3></div>
-<div class="cards">
-<article class="project"><div class="project-top"><span class="tag">Systems integration</span><span class="state">Case study</span></div><h4>Hermes Agent Integration</h4><p>Customized a self-hosted agent workflow for mobile access through XMPP, with structured activity, session-specific routing and code delivery.</p><div class="mini-flow"><span>Mobile chat</span><b>↔</b><span>XMPP</span><b>↔</b><span>Agent runtime</span></div><details><summary>Engineering &amp; evidence</summary><p>Directed requirements, integration design, AI-assisted implementation and release review. Focus areas include event ordering, compatibility and verification of code fragments. Release documentation records offline and staging tests; full deployment acceptance has not been independently reproduced. The work extends upstream Hermes and XMPP components.</p></details><div class="chips"><span>XMPP</span><span>AI agents</span><span>Protocol design</span><span>QA</span></div></article>
-<article class="project"><div class="project-top"><span class="tag">Conversational AI</span><span class="state">Demo recorded</span></div><h4>MiMo AI Assistant</h4><p>An assistant built around Xiaomi MiMo with application-level memory, conversation summaries and external web retrieval, available through messaging interfaces.</p><div class="mini-flow"><span>Chat</span><b>↔</b><span>Memory + search</span><b>↔</b><span>LLM</span></div><details><summary>Engineering &amp; evidence</summary><p>Designed the persistent context workflow and coordinated integration, deployment and functional testing. The assistant is used through QIM via a Telegram bridge. A recorded conversation shows contextual interaction; current backend settings and memory behavior are pending source-level review.</p></details><div class="chips"><span>LLM APIs</span><span>Memory</span><span>Web retrieval</span><span>PM2</span></div></article>
-</div>
-<div class="category"><span>02</span><h3>Software Products &amp; Prototyping</h3></div>
-<article class="project feature"><div class="project-top"><span class="tag">Flagship project</span><span class="state">Demo recorded</span></div><h4>QIM Messenger</h4><p class="feature-intro">A mobile workspace combining communication, client project management and AI-assisted server operations.</p><div class="feature-grid"><div><h5>Contact-driven projects</h5><p>Customer-specific job records, estimates, payments, expenses, photos, notes and archives.</p></div><div><h5>Remote agent operations</h5><p>Interact with a self-hosted Hermes agent through chat, including a recorded server health report.</p></div><div><h5>Unified AI access</h5><p>Connect to a separate MiMo assistant through a Telegram-to-XMPP bridge.</p></div></div><details><summary>My role &amp; demonstration evidence</summary><p>Defined the product, UX and requirements; directed AI-assisted development, integration and testing. Three mobile recordings document project management, a Hermes health-report interaction and a MiMo conversation. Continuous monitoring and automatic contact-based workspace provisioning are described from actual use; the implementation and safeguards remain subject to source review. QIM builds on the open-source Conversations client.</p></details><div class="chips"><span>Android</span><span>Prosody</span><span>CRM workflows</span><span>Agent integration</span><span>Product design</span></div></article>
-<div class="cards">
-<article class="project"><div class="project-top"><span class="tag">Data &amp; analytics</span><span class="state">Staging history</span></div><h4>Market Radar</h4><p>A self-hosted market analytics prototype with market-data ingestion, multiple timeframes, Android visualization and an alert-engine development track.</p><div class="mini-flow"><span>Market feed</span><b>→</b><span>Analytics</span><b>→</b><span>Mobile UI</span></div><details><summary>Engineering &amp; evidence</summary><p>Coordinated backend and mobile release milestones, migration checks, acceptance testing and reliability reviews. Historical staging records describe four watchlist instruments and sixteen instrument/timeframe series. The alert engine is a development track; full production acceptance is not established. No trading-performance claims are made.</p></details><div class="chips"><span>WebSocket</span><span>SQLite</span><span>Docker</span><span>Release QA</span></div></article>
-<article class="project"><div class="project-top"><span class="tag">Android product</span><span class="state">Build history</span></div><h4>TorrentSearch</h4><p>A configurable media discovery and library-management prototype with RSS subscriptions, rule-based filtering and playback workflows for authorized content.</p><div class="mini-flow"><span>Sources / RSS</span><b>→</b><span>Rules</span><b>→</b><span>Library</span></div><details><summary>Engineering &amp; evidence</summary><p>Directed interface design, source integration, manual metadata correction and iterative device testing. Development feedback covers categories, Cyrillic encoding, subscription rules and persistent Seen state. Current build and all provider integrations remain subject to verification.</p></details><div class="chips"><span>Android</span><span>RSS</span><span>UX/UI</span><span>Functional testing</span></div></article>
-</div>
-<div class="category"><span>03</span><h3>Generative Media &amp; Film</h3></div>
-<div class="cards">
-<article class="project creative bubu-showcase"><div class="project-top"><span class="tag">Original animation / AI production</span><span class="state">Selected episodes</span></div><h4>BUBU — The Little Rockstar</h4><p>A music-driven children's animation series. Recurring characters, visual continuity, playful storytelling and short-form AI-assisted production.</p>
-<div class="episode-grid">
-<figure class="episode"><details class="episode-player"><summary><span class="watch-label">▶ Watch episode</span><span class="hide-label">✕ Close video</span></summary><div class="episode-video"><video style="display:block;width:100%;max-width:240px;height:auto;max-height:55vh;aspect-ratio:9/16;object-fit:contain;margin:0 auto" controls playsinline preload="none" aria-label="Episode 05 — The Frog Jam"><source src="https://static.metricool.com/planner/202612/8606935-file-5487791664589692159.mp4" type="video/mp4">Your browser does not support HTML video.</video></div></details><figcaption><span class="episode-number">EPISODE 05</span><h5>The Frog Jam</h5><p>A surprise croak becomes a funky forest bass jam.</p><div class="episode-links"><a href="https://www.youtube.com/shorts/m-7FSLu9YFI" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://www.tiktok.com/@bubu.the.little.r/video/7718231929220304142" target="_blank" rel="noopener noreferrer">TikTok ↗</a></div></figcaption></figure>
-<figure class="episode"><details class="episode-player"><summary><span class="watch-label">▶ Watch episode</span><span class="hide-label">✕ Close video</span></summary><div class="episode-video"><video style="display:block;width:100%;max-width:240px;height:auto;max-height:55vh;aspect-ratio:9/16;object-fit:contain;margin:0 auto" controls playsinline preload="none" aria-label="Episode 07 — Thunder Jam"><source src="https://static.metricool.com/planner/202612/8606935-file-2159489291832798781.mp4" type="video/mp4">Your browser does not support HTML video.</video></div></details><figcaption><span class="episode-number">EPISODE 07</span><h5>Thunder Jam</h5><p>A sudden storm turns into an electric musical adventure.</p><span class="episode-preview">Portfolio preview</span></figcaption></figure>
-</div><details><summary>Creative workflow &amp; my role</summary><p>Independent creator: character concepts, scene planning, prompt development, music-driven direction, AI generation, shot iteration, editing and social-format delivery. Selected episodes demonstrate recurring character design and short-form visual storytelling.</p></details><div class="chips"><span>Character consistency</span><span>AI video production</span><span>Creative direction</span><span>Editing</span></div></article>
-<article class="project creative"><div class="project-top"><span class="tag">Cinematic experiment</span><span class="state">Showcase in preparation</span></div><div class="creative-mark film" aria-hidden="true">RETURN<span>_</span></div><h4>Return / Возвращение</h4><p>An independent, unofficial fan-film experiment inspired by the S.T.A.L.K.E.R. universe, exploring cinematic scene construction and continuity.</p><details><summary>Creative workflow</summary><p>Script and dialogue development, character reference workflows, shot direction, atmosphere, sound and editing. The project is not affiliated with the original franchise. Public footage will be selected and reviewed separately.</p></details><div class="chips"><span>AI filmmaking</span><span>Storytelling</span><span>Direction</span><span>Editing</span></div></article>
-</div>
-<p class="note">Technical case studies describe independent work and historical evidence. Source repositories are currently private while licensing, privacy and security reviews continue. Additional creative showcase media will be added after review.</p>
-</section>
-<section class="about wrap" id="about"><div class="section-head"><p class="eyebrow">02 / About</p><h2>Technology with a practical mindset.</h2></div><div class="about-grid"><div><h3>Konstantin Smirnov</h3><p class="role">AI Solutions &amp; Creative Technology Specialist</p><p>I work across product requirements, workflow design, AI-assisted implementation, system integration, troubleshooting, testing and creative production. My approach is to identify a real problem, build a useful prototype, validate its behavior and improve it through iteration.</p><p>I use AI as a development and creative collaborator, while retaining responsibility for direction, acceptance criteria and review. I am seeking remote and contract opportunities where this combination of practical product thinking and AI integration is useful.</p></div><div class="skills"><h3>Core capabilities</h3><div class="chips"><span>AI workflow design</span><span>API &amp; MCP integration</span><span>Agent orchestration</span><span>Linux / VPS</span><span>Rapid prototyping</span><span>Android product design</span><span>Functional QA</span><span>Technical documentation</span><span>Generative video</span><span>Creative direction</span></div></div></div></section>
-<section class="contact wrap" id="contact"><p class="eyebrow">03 / Contact</p><h2>Let's build something useful.</h2><p>Open to remote roles and contract projects in AI automation, product prototyping and creative technology.</p><div class="actions"><a class="btn primary" href="mailto:smirnovlabs.ai@gmail.com">Email me ↗</a><a class="btn secondary" href="https://github.com/smirnovaiworks" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><a class="email" href="mailto:smirnovlabs.ai@gmail.com">smirnovlabs.ai@gmail.com</a></section>
-</main>
-<footer class="wrap footer"><span>© 2026 Konstantin Smirnov / Smirnov AI Works</span><span>Independent portfolio · No affiliation implied</span></footer>
-<script>
-document.querySelectorAll('.episode-player').forEach(player => {
-  player.addEventListener('toggle', () => {
-    const video = player.querySelector('video');
-    if (!player.open) { video.pause(); return; }
-    document.querySelectorAll('.episode-player[open]').forEach(other => {
-      if (other !== player) { other.querySelector('video').pause(); other.open = false; }
-    });
-  });
-});
-</script>
-</body></html>
+</body>
+</html>
